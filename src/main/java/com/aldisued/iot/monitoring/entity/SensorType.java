@@ -10,10 +10,10 @@ public enum SensorType {
   HUMIDITY("HUMIDITY", Double.NEGATIVE_INFINITY, 90.0);
 
   private final String dbCode;
-  private final Double min;
-  private final Double max;
+  private final double min;
+  private final double max;
 
-  SensorType(String dbCode, Double min, Double max) {
+  SensorType(String dbCode, double min, double max) {
     this.dbCode = dbCode;
     this.min = min;
     this.max = max;
@@ -29,7 +29,9 @@ public enum SensorType {
   public static SensorType fromDbCode(String dbCode) {
     SensorType s = BY_CODE.get(dbCode);
 
-    if (s == null) throw new IllegalArgumentException("DbCode %s can not be mapped to SensorType".formatted(dbCode));
+    if (s == null) {
+      throw new IllegalArgumentException("DbCode %s can not be mapped to SensorType".formatted(dbCode));
+    }
 
     return s;
   }
