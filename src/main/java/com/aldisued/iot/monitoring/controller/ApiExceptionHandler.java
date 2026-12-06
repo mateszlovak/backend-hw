@@ -1,5 +1,7 @@
 package com.aldisued.iot.monitoring.controller;
 
+import com.aldisued.iot.monitoring.exception.AlertNotFoundException;
+import com.aldisued.iot.monitoring.exception.EntityNotFoundException;
 import com.aldisued.iot.monitoring.exception.SensorNameNotUniqueException;
 import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -13,8 +15,8 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
-  @ExceptionHandler(SensorNotFoundException.class)
-  public ProblemDetail handleSensorNotFound(SensorNotFoundException ex) {
+  @ExceptionHandler(EntityNotFoundException.class)
+  public ProblemDetail handleNotFound(EntityNotFoundException ex) {
     return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
   }
 
