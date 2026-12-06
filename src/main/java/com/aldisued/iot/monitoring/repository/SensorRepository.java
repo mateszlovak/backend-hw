@@ -5,5 +5,5 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SensorRepository extends JpaRepository<Sensor, UUID> {
-  Sensor findByName(String name);
+  boolean existsByName(String name);
 }

@@ -1,9 +1,7 @@
 package com.aldisued.iot.monitoring.controller;
 
-import com.aldisued.iot.monitoring.exception.AlertNotFoundException;
 import com.aldisued.iot.monitoring.exception.EntityNotFoundException;
 import com.aldisued.iot.monitoring.exception.SensorNameNotUniqueException;
-import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;

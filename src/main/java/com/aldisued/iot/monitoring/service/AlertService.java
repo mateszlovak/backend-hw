@@ -7,6 +7,8 @@ import com.aldisued.iot.monitoring.exception.AlertNotFoundException;
 import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import java.util.UUID;
 @Service
 public class AlertService {
 
+  private static final Logger log = LoggerFactory.getLogger(AlertService.class);
   private final AlertRepository alertRepository;
   private final SensorRepository sensorRepository;
   private final KafkaTemplate<String, AlertDto> kafkaTemplate;
@@ -39,7 +42,10 @@ public class AlertService {
   }
 
   public Alert createAlert(Alert alert) {
-    return this.alertRepository.save(alert);
+    Alert savedAlert = this.alertRepository.save(alert);
+    log.info("Saved alert {} for sensor {}: {}", savedAlert.getId(), savedAlert.getSensor().getId(), savedAlert.getMessage());
+
+    return savedAlert;
   }
 
   public AlertDto findLastAlertBySensorId(UUID sensorId) {

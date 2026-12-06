@@ -8,12 +8,15 @@ import com.aldisued.iot.monitoring.entity.SensorType;
 import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SensorReadingService {
 
+  private static final Logger log = LoggerFactory.getLogger(SensorReadingService.class);
   private final SensorReadingRepository sensorReadingRepository;
   private final AlertService alertService;
   private final SensorRepository sensorRepository;
@@ -28,19 +31,27 @@ public class SensorReadingService {
 
   @Transactional
   public SensorReading saveSensorReading(SensorReadingDto sensorReadingDto) {
+    Sensor sensor = sensorRepository.findById(sensorReadingDto.sensorId())
+        .orElseThrow(() -> new SensorNotFoundException(sensorReadingDto.sensorId()));
+
     Double sensorValue = sensorReadingDto.value();
-    Sensor sensor = sensorRepository.findById(sensorReadingDto.sensorId()).orElseThrow(() -> new SensorNotFoundException(sensorReadingDto.sensorId()));
     SensorType type = sensor.getType();
 
     if (!type.isInSafeRange(sensorValue)) {
-      Alert alert = new Alert(type.outOfRangeMessage(sensorValue), sensorReadingDto.timestamp(), sensor);
+      String message = type.outOfRangeMessage(sensorValue);
+      Alert alert = new Alert(message, sensorReadingDto.timestamp(), sensor);
+
       alertService.createAlert(alert);
     }
-    return sensorReadingRepository.save(new SensorReading(
+
+    SensorReading savedReading = sensorReadingRepository.save(new SensorReading(
         sensorValue,
         sensorReadingDto.timestamp(),
         sensor
     ));
+    log.debug("Saved sensorReading {} for sensor {}", savedReading.getId(), sensor.getId());
+
+    return savedReading;
   }
 
 }
