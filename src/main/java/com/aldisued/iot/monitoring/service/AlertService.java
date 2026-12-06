@@ -31,11 +31,15 @@ public class AlertService {
     Sensor sensor = sensorRepository.findById(sensorId).orElseThrow(() -> new SensorNotFoundException(sensorId));
 
     Alert alert = new Alert(alertDto.message(), alertDto.timestamp(), sensor);
-    Alert saved = this.alertRepository.save(alert);
+    Alert saved = this.createAlert(alert);
 
     kafkaTemplate.send("alerts", alertDto);
 
     return saved;
+  }
+
+  public Alert createAlert(Alert alert) {
+    return this.alertRepository.save(alert);
   }
 
   public AlertDto findLastAlertBySensorId(UUID sensorId) {
