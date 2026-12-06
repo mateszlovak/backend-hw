@@ -7,6 +7,7 @@ import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SensorReadingService {
@@ -20,6 +21,7 @@ public class SensorReadingService {
     this.sensorRepository = sensorRepository;
   }
 
+  @Transactional
   public SensorReading saveSensorReading(SensorReadingDto sensorReadingDto) {
     Sensor sensor = sensorRepository.findById(sensorReadingDto.sensorId()).orElseThrow(() -> new SensorNotFoundException(sensorReadingDto.sensorId()));
 
