@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum SensorType {
-    ATMOSPHERIC_PRESSURE("PRESSURE"),
+    ATMOSPHERIC_PRESSURE("ATMOSPHERIC_PRESSURE"),
     TEMPERATURE("TEMPERATURE"),
     HUMIDITY("HUMIDITY");
 
