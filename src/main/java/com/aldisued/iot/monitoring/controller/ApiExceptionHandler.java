@@ -1,16 +1,33 @@
 package com.aldisued.iot.monitoring.controller;
 
+import com.aldisued.iot.monitoring.exception.SensorNameNotUniqueException;
 import com.aldisued.iot.monitoring.exception.SensorNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
   @ExceptionHandler(SensorNotFoundException.class)
-  public ProblemDetail handleNotFound(SensorNotFoundException ex) {
+  public ProblemDetail handleSensorNotFound(SensorNotFoundException ex) {
     return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+  }
+
+  @ExceptionHandler(SensorNameNotUniqueException.class)
+  public ProblemDetail handleSensorNotUnique(SensorNameNotUniqueException ex) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+  }
+
+  @ExceptionHandler(MethodArgumentNotValidException.class)
+  public ProblemDetail handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
+    String detail = ex.getBindingResult().getFieldErrors().stream()
+        .map(err -> "Field '" + err.getField() + "' " + err.getDefaultMessage())
+        .collect(Collectors.joining(", "));
+    return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
   }
 }
