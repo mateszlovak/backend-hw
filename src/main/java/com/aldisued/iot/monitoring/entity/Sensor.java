@@ -1,8 +1,11 @@
 package com.aldisued.iot.monitoring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -24,12 +27,15 @@ public class Sensor {
   @Column(nullable = false)
   private String name;
 
+  @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private SensorType type;
 
+  @JsonIgnore
   @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<SensorReading> sensorReadings;
 
+  @JsonIgnore
   @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Alert> alerts;
 
